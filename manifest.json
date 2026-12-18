@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "code": "Two ways",
+      "anchor": "two",
+      "seconds": 9.6,
+      "variants": [
+        {
+          "id": "Two-ways",
+          "video": "Two-ways.mp4",
+          "source": "Two-ways.mp4",
+          "poster": "Two-ways.jpg",
+          "reference": false,
+          "width": 1080,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "code": "On body",
+      "anchor": "body",
+      "seconds": 10.8,
+      "variants": [
+        {
+          "id": "On-body",
+          "video": "On-body.mp4",
+          "source": "On-body.mp4",
+          "poster": "On-body.jpg",
+          "reference": false,
+          "width": 1080,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "code": "In the post",
+      "anchor": "post",
+      "seconds": 8.4,
+      "variants": [
+        {
+          "id": "In-the-post",
+          "video": "In-the-post.mp4",
+          "source": "In-the-post.mp4",
+          "poster": "In-the-post.jpg",
+          "reference": false,
+          "width": 1080,
+          "height": 1920
+        }
+      ]
+    }
+  ]
+}
