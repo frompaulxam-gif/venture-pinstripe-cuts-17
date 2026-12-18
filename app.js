@@ -1,13 +1,13 @@
 'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const remote=!!CONFIG.store, storageKey='paulqc:'+CONFIG.id+':submissions',statusEl=$('#status');
-const draftKey=scope+':alpine';
+const draftKey=scope+':alpine2';
 let all=[],items=[],ids=[],state={answers:{},notes:{},name:'',overall:''},revision=0,saved=true;
 const verdict=id=>(state.notes[id]||'').trim()&&state.answers[id]!=='X'?'F':state.answers[id]||'-';
 const encode=()=>ids.map(verdict).join('');
 function persist(){
  try{localStorage.setItem(draftKey,JSON.stringify(state));saved=true}catch{saved=false;statusEl.textContent='Storage unavailable. Copy your answers.'}
- const h=new URLSearchParams();if(code)h.set('vote',code);h.set('r',encode());if(params.has('at'))h.set('at',params.get('at'));
+ const h=new URLSearchParams();if(code)h.set('vote',code);h.set('r2',encode());if(params.has('at'))h.set('at',params.get('at'));
  try{history.replaceState(null,'','#'+h.toString())}catch{}
 }
 function changed(){
@@ -21,11 +21,11 @@ function render(){
  const card=i=>{
   const v=i.variants[0],n=esc(i.code),id=esc(v.id);
   if(v.reference)return '<article id="'+esc(i.anchor)+'" data-id="'+id+'"><div class="row"><h2>'+n+'</h2><time>'+i.seconds+' s</time></div><video controls playsinline preload="metadata" aria-label="'+n+'" poster="'+esc(v.poster)+'" src="'+esc(v.video)+'"></video><div class="source"><a href="'+esc(v.source)+'" target="_blank" rel="noopener">Open MP4</a><a href="'+esc(v.video)+'" download>Download</a></div></article>';
-  return '<article id="'+esc(i.anchor)+'" data-id="'+id+'"><div class="row"><h2>'+n+'<em>New cut</em></h2><time>'+i.seconds+' s</time></div><video controls playsinline preload="metadata" aria-label="'+n+'" poster="'+esc(v.poster)+'" src="'+esc(v.video)+'"></video><div role="group" class="controls" aria-label="Verdict for '+n+'">'+[['K','Keep'],['F','Flag'],['X','Kill']].map(([x,t])=>'<button data-v="'+x+'">'+t+'</button>').join('')+'</div><textarea data-note rows="1" aria-label="Notes for '+n+'" placeholder="Notes">'+esc(state.notes[id]||'')+'</textarea><div class="source"><a href="'+esc(v.source)+'" target="_blank" rel="noopener">Open MP4</a><a href="'+esc(v.video)+'" download>Download</a></div></article>';
+  return '<article id="'+esc(i.anchor)+'" data-id="'+id+'"><div class="row"><h2>'+n+'<em>Revised</em></h2><time>'+i.seconds+' s</time></div><video controls playsinline preload="metadata" aria-label="'+n+'" poster="'+esc(v.poster)+'" src="'+esc(v.video)+'"></video><div role="group" class="controls" aria-label="Verdict for '+n+'">'+[['K','Keep'],['F','Flag'],['X','Kill']].map(([x,t])=>'<button data-v="'+x+'">'+t+'</button>').join('')+'</div><textarea data-note rows="1" aria-label="Notes for '+n+'" placeholder="Notes">'+esc(state.notes[id]||'')+'</textarea><div class="source"><a href="'+esc(v.source)+'" target="_blank" rel="noopener">Open MP4</a><a href="'+esc(v.video)+'" download>Download</a></div></article>';
  };
  const show=anchor=>card(all.find(i=>i.anchor===anchor));
  $('#items').innerHTML=['two','alpine','post'].map(show).join('');
- $('#archive').innerHTML='<h2>Original cut</h2>'+show('body')+'<a href="#alpine" data-jump="alpine">Back to Alpine</a>';
+ $('#archive').innerHTML='<h2>Earlier cuts</h2>'+show('first')+show('body')+'<a href="#alpine" data-jump="alpine">Back to Alpine</a>';
  document.querySelectorAll('article').forEach(el=>{
   const id=el.dataset.id,v=el.querySelector('video'),note=el.querySelector('[data-note]');
   v.addEventListener('play',()=>document.querySelectorAll('video').forEach(y=>{if(v!==y)y.pause()}));
@@ -42,7 +42,7 @@ function render(){
  $('#send').disabled=$('#copy').disabled=false;
 }
 $('#copy').onclick=async()=>{
- const text=[CONFIG.title,state.name,...items.map(i=>{const id=i.variants[0].id;return i.code+' · '+({K:'Keep',F:'Flag',X:'Kill'}[verdict(id)]||'—')+(state.notes[id]?' | '+state.notes[id]:'')}),'Overall · '+state.overall,location.origin+location.pathname+'#at=alpine&r='+encode()].join('\n');
+ const text=[CONFIG.title,state.name,...items.map(i=>{const id=i.variants[0].id;return i.code+' · '+({K:'Keep',F:'Flag',X:'Kill'}[verdict(id)]||'—')+(state.notes[id]?' | '+state.notes[id]:'')}),'Overall · '+state.overall,location.origin+location.pathname+'#at=alpine&r2='+encode()].join('\n');
  const f=$('#copy-fallback');try{await navigator.clipboard.writeText(text);f.hidden=true;statusEl.textContent='Copied.'}catch{f.hidden=false;f.value=text;f.select();statusEl.textContent='Select and copy your answers below.'}
 };
 async function read(){
@@ -56,7 +56,7 @@ $('#send').onclick=async()=>{
  const b=$('#send'),rev=revision,row={name:state.name.trim()||'Anonymous',ts:new Date().toISOString(),answers:encode(),ids,notes:{...state.notes},overall:state.overall};
  b.disabled=true;statusEl.textContent=remote?'Sending…':'Saving…';
  try{
-  const match=s=>s.ids?.length===1&&s.ids[0]==='Alpine'&&s.name.trim().toLowerCase()===row.name.toLowerCase(),d=await read();
+  const match=s=>s.ids?.length===1&&s.ids[0]==='Alpine-2'&&s.name.trim().toLowerCase()===row.name.toLowerCase(),d=await read();
   d.submissions=d.submissions.filter(s=>!match(s));d.submissions.push(row);
   if(remote){const r=await fetch(CONFIG.store,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Send failed')}
   else localStorage.setItem(storageKey,JSON.stringify(d));
@@ -64,9 +64,9 @@ $('#send').onclick=async()=>{
   statusEl.textContent=revision!==rev?'Changed since sending. Send again.':remote?'Answers sent.':'Answers saved locally.';
  }catch{statusEl.textContent=(remote?'Couldn’t confirm sending. ':'Couldn’t save. ')+(saved?'Your draft is here. ':'')+'Retry or copy answers.'}finally{b.disabled=false}
 };
-fetch('manifest.json?v=alpine').then(r=>r.json()).then(d=>{
- all=d.items;items=all.filter(i=>!i.variants[0].reference);if(items.length!==1||items[0].variants[0].id!=='Alpine')throw Error('Review version mismatch');ids=items.map(i=>i.variants[0].id);try{state={...state,...JSON.parse(localStorage.getItem(draftKey)||'{}')}}catch{}
- const letters=params.get('r');if(letters&&/^[KFX-]{1}$/.test(letters)&&letters!==encode())ids.forEach((id,n)=>{if(verdict(id)!==letters[n])state.answers[id]=letters[n]});
- if(!params.has('at')&&['two','body','post','answers','alpine'].includes(location.hash.slice(1)))params.set('at',location.hash.slice(1));
+fetch('manifest.json?v=alpine2').then(r=>r.json()).then(d=>{
+ all=d.items;items=all.filter(i=>!i.variants[0].reference);if(items.length!==1||items[0].variants[0].id!=='Alpine-2')throw Error('Review version mismatch');ids=items.map(i=>i.variants[0].id);try{state={...state,...JSON.parse(localStorage.getItem(draftKey)||'{}')}}catch{}
+ const letters=params.get('r2');if(letters&&/^[KFX-]{1}$/.test(letters)&&letters!==encode())ids.forEach((id,n)=>{if(verdict(id)!==letters[n])state.answers[id]=letters[n]});
+ if(!params.has('at')&&['two','body','post','answers','alpine','first'].includes(location.hash.slice(1)))params.set('at',location.hash.slice(1));
  render();
 }).catch(()=>$('#items').textContent='The review could not load. Please refresh.');

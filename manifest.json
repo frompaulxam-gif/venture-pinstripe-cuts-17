@@ -49,14 +49,30 @@
       ]
     },
     {
-      "code": "Alpine",
-      "anchor": "alpine",
+      "code": "Alpine \u00b7 first cut",
+      "anchor": "first",
       "seconds": 8,
       "variants": [
         {
           "id": "Alpine",
           "video": "Alpine.mp4",
           "source": "Alpine.mp4",
+          "poster": "Alpine.jpg",
+          "reference": true,
+          "width": 1080,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "code": "Alpine",
+      "anchor": "alpine",
+      "seconds": 8,
+      "variants": [
+        {
+          "id": "Alpine-2",
+          "video": "Alpine-2.mp4",
+          "source": "Alpine-2.mp4",
           "poster": "Alpine.jpg",
           "reference": false,
           "width": 1080,
