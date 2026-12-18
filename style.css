@@ -26,3 +26,43 @@ h2 em{color:#11604b;background:#e2f4ed;font-size:.73rem;font-style:normal;font-w
 #resolve{margin-top:6px;padding:10px;background:#fff6e7;border-radius:6px}
 #differences{white-space:pre-wrap;max-height:220px;overflow:auto;margin:6px 0}
 #copied{font-size:.85rem;color:#53617a}
+
+.bar{flex-wrap:wrap;gap:10px 18px}.bar nav{order:1;justify-content:space-between;gap:17px}.bar h1{margin-right:auto}.bar [data-copy]{order:2}
+[data-copy]{background:#142d52;color:white;font-weight:580;border-radius:8px;min-height:44px;padding:10px 15px;line-height:1.15;font-size:.91rem;white-space:nowrap}
+[data-copy]:hover{background:#214678}
+.copybox{width:min(94%,760px);margin:0 auto;text-align:center}
+#copied:not(:empty){display:block;color:#175a40;font-size:.89rem;padding:1px 0 10px}
+#copy-panel{padding-bottom:8px}#copy-panel button{min-height:42px;margin:0 14px;text-decoration:underline;color:var(--blue)}
+#copy-fallback{max-height:29svh;white-space:pre-wrap}
+.editgrid{display:grid;grid-template-columns:1fr 1.85fr;align-items:start;gap:var(--gap)}
+#editing .controls{margin-top:0}
+#editing textarea{min-height:84px}
+.feedback-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.feedback-heading a{font-size:.88rem}
+#archive,#archive div{scroll-margin-top:135px}
+#archive{justify-items:start;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.9rem}
+#archive>h2{grid-column:1/-1;font-size:1.03rem;font-weight:650;color:#142d52}
+#pending{padding:14px;background:#fff5da;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.result-note{overflow-wrap:anywhere}
+.results small{font-size:.73rem;display:block;margin-top:4px;overflow-wrap:anywhere}
+@media(max-width:1100px){
+ .bar [data-copy]{order:0}.bar nav{width:100%;gap:8px}:root{--top:133px}
+}
+@media(max-width:755px){
+ .bar{gap:8px 4px}.bar nav{font-size:.76rem;gap:3px}
+ .bar h1 small{display:block;margin-right:0}.bar [data-copy]{font-size:.83rem;padding:9px 12px}
+ #answers{order:0}#items article,#alpine{margin-bottom:26px}
+ .editgrid,.fields,#archive{grid-template-columns:1fr}
+ .feedback-heading{gap:4px 10px}
+ .source{gap:9px;justify-content:space-between;flex-wrap:wrap}
+ .source a{padding:5px 0}
+ #archive>h2{grid-column:auto}
+ main .intro{margin-bottom:16px}
+ #items article{width:min(100%,max(244px,calc((100svh - 278px)*.5625)))}
+ .actions{gap:10px}
+}
+@media(max-width:370px){
+ .bar nav{font-size:.69rem}
+ .bar nav span a+a{font-size:.63rem}
+ .bar h1{font-size:.98rem}
+}

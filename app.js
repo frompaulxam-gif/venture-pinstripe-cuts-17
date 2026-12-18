@@ -1,5 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let displayed=[];
 const id='Alpine-2', linked=!!CONFIG.store, legacyKey=scope+':alpine2', listKey='paulqc:'+CONFIG.id+':submissions';
 const fields=['vote','note','overall','name'],empty={vote:'-',note:'',overall:'',name:''};
 const nonce=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');
@@ -39,7 +40,7 @@ function paint(){
   if(el.value!==d[f])el.value=d[f];
  }
  area.rows=d.note?2:1;area.classList.toggle('has-note',!!d.note.trim());
- $('#copy-fallback').hidden=true;$('#copied').textContent='';
+
 }
 function change(field,value){
  latest();
@@ -51,32 +52,32 @@ function change(field,value){
 }
 function render(){
  const card=i=>{
-  const v=i.variants[0],n=esc(i.code),id=esc(v.id);
-  if(v.reference)return '<article id="'+esc(i.anchor)+'" data-id="'+id+'"><div class="row"><h2>'+n+'</h2><time>'+i.seconds+' s</time></div><video controls playsinline preload="metadata" aria-label="'+n+'" poster="'+esc(v.poster)+'" src="'+esc(v.video)+'"></video><div class="source"><a href="'+esc(v.source)+'" target="_blank" rel="noopener">Open MP4</a><a href="'+esc(v.video)+'" download>Download</a></div></article>';
-  return '<article id="'+esc(i.anchor)+'" data-id="'+id+'"><div class="row"><h2>'+n+'<em>Revised</em></h2><time>'+i.seconds+' s</time></div><video controls playsinline preload="metadata" aria-label="'+n+'" poster="'+esc(v.poster)+'" src="'+esc(v.video)+'"></video><div role="group" class="controls" aria-label="Verdict for '+n+'">'+[['K','Keep'],['F','Flag'],['X','Kill']].map(([x,t])=>'<button data-v="'+x+'">'+t+'</button>').join('')+'</div><textarea data-note rows="1" aria-label="Notes for '+n+'" placeholder="Notes"></textarea><div class="sync"><span id="syncState" role="status" aria-live="polite">Checking saved answers…</span> <button id="retry" hidden>Retry now</button><div id="resolve" hidden><strong>Two different edits</strong><p id="differences"></p><button id="online">Use online changes</button><button id="mine">Use my changes</button></div></div><div class="source"><a href="'+esc(v.source)+'" target="_blank" rel="noopener">Open MP4</a><a href="'+esc(v.video)+'" download>Download</a></div></article>';
+  const v=i.variants[0],movie=i.soundtrack,n=esc(i.code);
+  return '<article id="'+esc(i.anchor)+'" data-id="'+esc(movie.id)+'"><div class="row"><h2>'+n+'</h2><time>'+i.seconds+' s</time></div><video controls playsinline preload="metadata" aria-label="'+n+' with supplied music" poster="'+esc(v.poster)+'" src="'+esc(movie.video)+'"></video><div class="source"><a href="'+esc(movie.video)+'" target="_blank" rel="noopener">Open MP4</a><a href="'+esc(movie.video)+'" download>Download</a><a href="'+esc(v.video)+'">Previous mix</a></div></article>';
  };
  const show=anchor=>card(all.find(i=>i.anchor===anchor));
  $('#items').innerHTML=['two','alpine','post'].map(show).join('');
- $('#archive').innerHTML='<h2>Earlier cuts</h2>'+show('first')+show('body')+'<a href="#alpine" data-jump="alpine">Back to Alpine</a>';
- document.querySelectorAll('article').forEach(el=>{
-  const id=el.dataset.id,v=el.querySelector('video'),note=el.querySelector('[data-note]');
-  v.addEventListener('play',()=>document.querySelectorAll('video').forEach(y=>{if(v!==y)y.pause()}));
-  if(!note)return;
-
+ $('#archive').innerHTML='<h2>Earlier cuts</h2>'+all.map(i=>{
+  const v=i.variants[0],key=i.soundtrack?'old-'+i.anchor:i.anchor;
+  return '<div id="'+esc(key)+'"><a href="'+esc(v.video)+'">'+esc(i.code)+(i.soundtrack?' · previous mix':'')+'</a> <time>'+i.seconds+' s</time></div>';
+ }).join('')+'<a href="#alpine" data-jump="alpine">Back to Alpine</a>';
+ document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(y=>{if(v!==y)y.pause()})));
+ {
+  const el=$('#editing'),n='Alpine · previous soundtrack';
+  el.innerHTML='<div role="group" class="controls" aria-label="Verdict for '+n+'">'+[['K','Keep'],['F','Flag'],['X','Kill']].map(([x,t])=>'<button data-v="'+x+'">'+t+'</button>').join('')+'</div><textarea data-note rows="1" aria-label="Notes for '+n+'" placeholder="Notes"></textarea><div class="sync"><span id="syncState" role="status" aria-live="polite">Checking saved answers…</span> <button id="retry" hidden>Retry now</button><div id="resolve" hidden><strong>Two different edits</strong><p id="differences"></p><button id="online">Use online changes</button><button id="mine">Use my changes</button></div></div>';
+  const note=el.querySelector('[data-note]');
   el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>change('vote',latest().draft.vote===b.dataset.v?'-':b.dataset.v));
   note.oninput=()=>change('note',note.value);
- });
+ }
  for(const f of ['overall','name']){const input=$('#'+f);input.disabled=false;input.oninput=()=>change(f,input.value)}
  document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();params.set('at',a.dataset.jump);const h=new URLSearchParams(location.hash.slice(1));h.delete('r2');h.delete('r');h.set('at',a.dataset.jump);if(code)h.set('vote',code);history.replaceState(null,'','#'+h.toString());document.getElementById(a.dataset.jump).scrollIntoView({block:'start'})});
  if(params.has('at'))document.getElementById(params.get('at'))?.scrollIntoView({block:'start'});
  $('#analysis').onclick=()=>{try{sessionStorage.setItem("fromQC17","1")}catch{}};
 
- $('#copy').disabled=false;
- $('#copy').onclick=async()=>{
-  const d=slot.draft,text=[CONFIG.title,d.name,'Alpine · '+({K:'Keep',F:'Flag',X:'Kill'}[effective(d)]||'—'),d.note,d.overall].filter(Boolean).join('\n');
-  try{await navigator.clipboard.writeText(text);$('#copied').textContent='Copied.'}
-  catch{const z=$('#copy-fallback');z.hidden=false;z.value=text;z.select();$('#copied').textContent='Select and copy below.'}
- };
+ Answers.buttons(()=>{
+  const chosen=latest(),rows=displayed.length?displayed:chosen.savedRows||(chosen.base?[chosen.base]:[]);
+  return Answers.build(rows,chosen);
+ });
  $('#retry').onclick=()=>schedule(0);
  $('#mine').onclick=()=>resolve(true);$('#online').onclick=()=>resolve(false);
  paint();
@@ -89,6 +90,7 @@ async function read(){
   data=await r.json();
  }else data=JSON.parse(localStorage.getItem(listKey)||'{"submissions":[]}');
  if(!Array.isArray(data?.submissions)||data.submissions.some(s=>!s||typeof s.name!=='string'||!Array.isArray(s.ids)||typeof s.answers!=='string'))throw Error('format');
+ displayed=data.submissions.slice();
  return data;
 }
 async function write(data){
@@ -139,6 +141,7 @@ async function cycle(){
  if(slot.dirty.length)pending();
  const data=await read();
  latest();
+ slot.savedRows=displayed;
  const row=locate(data);
  if(!row&&slot.base)throw Error('missing response');
  if(!merge(row))return;
@@ -160,6 +163,7 @@ async function cycle(){
  await write(data);
  const check=await read();
  latest();
+ slot.savedRows=displayed;
  const saved=locate(check);
 
  if(saved?.revision!==next.revision||!equal(unpack(saved),unpack(next))||saved.answers!==next.answers)throw Error('verification');
@@ -186,7 +190,7 @@ async function start(){
  const bytes=new TextEncoder().encode(CONFIG.id+'|'+code);
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
  key=legacyKey+':autosave:'+hash;
- const res=await fetch('manifest.json?v=alpine2');
+ const res=await fetch('manifest.json?v=music17a');
  all=(await res.json()).items;
  const current=all.filter(i=>!i.variants[0].reference);
  if(current.length!==1||current[0].variants[0].id!==id)throw Error('version');
@@ -204,7 +208,7 @@ async function start(){
   }
   save();
  }
- if(!params.has('at')&&['two','body','post','answers','alpine','first'].includes(location.hash.slice(1)))params.set('at',location.hash.slice(1));
+ if(!params.has('at')&&['two','body','post','answers','alpine','first','archive'].includes(location.hash.slice(1)))params.set('at',location.hash.slice(1));
  render();ready=true;
  const resultLink=$('[data-ballot]');
  resultLink.onclick=e=>{
@@ -215,7 +219,7 @@ async function start(){
    if(!slot.dirty.length||conflict||Date.now()>deadline){
     clearInterval(handle);
     if(!slot.dirty.length)location.assign(resultLink.href);
-    else if(!conflict){report('error','Still pending. Results only show confirmed answers.');resultLink.onclick=null}
+    else if(!conflict){report('error','Sync pending. This device has your draft.');location.assign(resultLink.href)}
    }
   },100);
  };

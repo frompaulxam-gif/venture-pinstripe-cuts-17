@@ -14,7 +14,11 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "soundtrack": {
+        "id": "Two-ways-music",
+        "video": "Two-ways-music.mp4"
+      }
     },
     {
       "code": "On body",
@@ -46,10 +50,14 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "soundtrack": {
+        "id": "In-the-post-music",
+        "video": "In-the-post-music.mp4"
+      }
     },
     {
-      "code": "Alpine \u00b7 first cut",
+      "code": "Alpine · first cut",
       "anchor": "first",
       "seconds": 8,
       "variants": [
@@ -78,7 +86,11 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "soundtrack": {
+        "id": "Alpine-2-music",
+        "video": "Alpine-2-music.mp4"
+      }
     }
   ]
 }
