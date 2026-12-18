@@ -57,7 +57,7 @@ $('#send').onclick=async()=>{
   statusEl.textContent=revision!==rev?'Changed since sending. Send again.':remote?'Answers sent.':'Answers saved locally.';
  }catch{statusEl.textContent=(remote?'Couldn’t confirm sending. ':'Couldn’t save. ')+(saved?'Your draft is here. ':'')+'Retry or copy answers.'}finally{b.disabled=false}
 };
-fetch('manifest.json').then(r=>r.json()).then(d=>{
+fetch('manifest.json?v=smile').then(r=>r.json()).then(d=>{
  items=d.items;ids=items.map(i=>i.variants[0].id);try{state={...state,...JSON.parse(localStorage.getItem(scope)||'{}')}}catch{}
  const letters=params.get('r');if(letters&&/^[KFX-]{3}$/.test(letters)&&letters!==encode())ids.forEach((id,n)=>{if(verdict(id)!==letters[n])state.answers[id]=letters[n]});
  render();persist();

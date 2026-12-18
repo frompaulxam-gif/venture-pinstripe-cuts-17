@@ -39,9 +39,9 @@
       "variants": [
         {
           "id": "In-the-post",
-          "video": "In-the-post.mp4",
-          "source": "In-the-post.mp4",
-          "poster": "In-the-post.jpg",
+          "video": "In-the-post.mp4?v=smile",
+          "source": "In-the-post.mp4?v=smile",
+          "poster": "In-the-post.jpg?v=smile",
           "reference": false,
           "width": 1080,
           "height": 1920
