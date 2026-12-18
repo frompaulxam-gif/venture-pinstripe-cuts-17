@@ -10,7 +10,7 @@
           "video": "Two-ways.mp4",
           "source": "Two-ways.mp4",
           "poster": "Two-ways.jpg",
-          "reference": false,
+          "reference": true,
           "width": 1080,
           "height": 1920
         }
@@ -26,7 +26,7 @@
           "video": "On-body.mp4",
           "source": "On-body.mp4",
           "poster": "On-body.jpg",
-          "reference": false,
+          "reference": true,
           "width": 1080,
           "height": 1920
         }
@@ -42,6 +42,22 @@
           "video": "In-the-post.mp4?v=flash",
           "source": "In-the-post.mp4?v=flash",
           "poster": "In-the-post.jpg?v=flash",
+          "reference": true,
+          "width": 1080,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "code": "Alpine",
+      "anchor": "alpine",
+      "seconds": 8,
+      "variants": [
+        {
+          "id": "Alpine",
+          "video": "Alpine.mp4",
+          "source": "Alpine.mp4",
+          "poster": "Alpine.jpg",
           "reference": false,
           "width": 1080,
           "height": 1920

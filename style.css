@@ -10,3 +10,12 @@ textarea,input{display:block;width:100%;padding:10px 12px;border:1px solid var(-
 .results{max-width:810px;padding:24px 0}.results h2{margin:16px 0 6px}table{border-collapse:collapse;width:100%;margin:14px 0 30px;font-size:.94rem}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid #e5e8ee;overflow-wrap:anywhere}td:first-child{min-width:90px}.person h2{overflow-wrap:anywhere}.result-note{white-space:pre-wrap}.result-note:not(:empty){color:#744600;background:#fff5da;padding:10px}
 @media(max-width:870px){nav{gap:13px}.bar{gap:8px;flex-wrap:wrap}}
 @media(max-width:755px){:root{--top:110px}.bar,main{width:min(92%,430px)}.bar{padding:11px 0 10px;gap:9px}h1{font-size:1.04rem}small{display:inline;margin-right:10px}nav{width:100%;gap:5px;font-size:.78rem;flex-wrap:wrap}nav span{flex-direction:column;gap:3px}nav span a+a{font-size:.71rem}#items,.fields{grid-template-columns:1fr}#items{row-gap:32px;margin-top:14px}article{width:min(100%,max(210px,calc((100svh - 295px)*.5625)));margin:auto}article h2{font-size:1.06rem}.controls button{height:44px}textarea{min-height:44px}.actions{gap:16px}.fields{gap:14px}.results{width:94%}td,th{padding:9px 5px;font-size:.85rem}.foot{gap:16px}#status{flex-basis:100%}.source{margin-top:9px}}
+
+.intro{margin:17px auto 0;font-size:.91rem;color:#445574}.intro strong{color:#132744}
+h2 em{color:#11604b;background:#e2f4ed;font-size:.73rem;font-style:normal;font-weight:600;letter-spacing:0;margin-left:9px;padding:4px 7px;border-radius:4px;vertical-align:2px}
+#archive{border-top:1px solid var(--edge);padding:20px 0 40px;display:grid;gap:12px;justify-items:center}#archive article{width:min(100%,320px,36svh)}#archive>h2{color:#53617a;font-size:.86rem;font-weight:500}
+@media(max-width:950px){nav{gap:10px}.bar{flex-wrap:wrap}}
+@media(max-width:755px){#alpine{order:-1}.intro{font-size:.82rem;margin-top:11px}nav{gap:5px}article{width:min(100%,max(210px,calc((100svh - 350px)*.5625)))}}
+
+@media(max-width:755px){main:not(.results){display:flex;flex-direction:column}#items{display:contents}main .intro{order:-3;margin-bottom:14px}#alpine{order:-2}#answers{order:-1;margin-top:18px;padding:14px 0 22px}#items article:not(#alpine){margin-bottom:27px}#archive{margin-top:6px}}
+@media(max-width:360px){nav{font-size:.72rem;gap:3px}nav span a+a{font-size:.65rem}}
